@@ -39,6 +39,18 @@ class Database:
         self._con.execute("PRAGMA journal_mode=WAL")
         self._con.executescript(SCHEMA)
         self._lock = threading.Lock()
+        self._import(path.parent / "import.sql")
+
+    def _import(self, dump: Path) -> None:
+        """Moving hosts: a SQL dump named import.sql next to the database is loaded once into an empty database."""
+        if not dump.is_file():
+            return
+        if self._q("SELECT 1 FROM settings LIMIT 1"):
+            dump.rename(dump.with_suffix(".sql.skipped"))
+            return
+        with self._lock:
+            self._con.executescript(dump.read_text(encoding="utf-8"))
+        dump.rename(dump.with_suffix(".sql.done"))
 
     def _q(self, sql: str, args: tuple = ()) -> list[tuple]:
         with self._lock:

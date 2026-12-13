@@ -202,6 +202,7 @@ SELF_ROLES = [  # (section, role key, emoji, label)
     ("Notifications", "release_ping", "📣", "Release Ping"),
     ("Notifications", "dev_ping", "🔧", "Dev Updates"),
     ("Notifications", "event_ping", "📢", "Announcements"),
+    ("Notifications", "testing", "🧪", "Testing"),
     ("Platform", "steam", "🕹️", "Steam"),
     ("Platform", "epic", "🟦", "Epic Games"),
     ("Platform", "msstore", "🪟", "Microsoft Store"),
@@ -370,6 +371,7 @@ def roles_embed() -> discord.Embed:
         "**📣 Release Ping**: pinged when a new EBAU version is released\n"
         "**🔧 Dev Updates**: pinged for development news and test builds\n"
         "**📢 Announcements**: pinged for server announcements and events\n"
+        "**🧪 Testing**: early test builds, the private testing channel, and a ping when something is up for testing\n"
         "**Platform**: shows which store you play on, so helpers know\n"
         "**🌾 Auto Farmer**: you use the Auto Farm\n"
         "**⚡ Glitch Hunter**: you hunt glitched lobbies\n"
@@ -435,6 +437,7 @@ ONBOARDING: list[Question] = [
         Option("📣", "New EBAU versions", "A ping when a release comes out", roles=("release_ping",)),
         Option("🔧", "Development news", "Test builds and dev updates", roles=("dev_ping",)),
         Option("📢", "Server announcements", "Events and server news", roles=("event_ping",)),
+        Option("🧪", "Testing", "Try early builds in the private testing channel", roles=("testing",)),
     ]),
     Question("What languages do you speak?", options=[
         Option("🇬🇧", "English", "English", roles=("lang_en",)),

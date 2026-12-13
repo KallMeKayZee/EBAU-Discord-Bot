@@ -33,6 +33,7 @@ ROLES: list[RoleSpec] = [  # top to bottom
              P(kick_members=True, ban_members=True, moderate_members=True, manage_messages=True, manage_threads=True,
                manage_nicknames=True, view_audit_log=True, mute_members=True, move_members=True, deafen_members=True)),
     RoleSpec("tester", "Tester", 0xE67E22, True),
+    RoleSpec("testing", "Testing", 0xE91E63, False, True),  # pingable: sees the testing channel
     RoleSpec("contributor", "Contributor", 0x9B59B6, True),
     RoleSpec("first100", "🏅 First 100", 0xF39C12, True),
     RoleSpec("member", "Member", 0x99AAB5),
@@ -84,7 +85,7 @@ PRESETS: dict[str, dict[str, tuple[dict, dict]]] = {
     "honeypot": {"everyone": ({"view_channel": True, "send_messages": True}, {"attach_files": False,
                                                                              "create_public_threads": False})},
     "testers": {"everyone": ({}, {"view_channel": True}), "tester": ({"view_channel": True}, {}),
-                "moderator": ({"view_channel": True}, {})},
+                "testing": ({"view_channel": True}, {}), "moderator": ({"view_channel": True}, {})},
     "staff": {"everyone": ({}, {"view_channel": True}), "moderator": ({"view_channel": True}, {})},
     "staff_readonly": {"everyone": ({}, {"view_channel": True}), "moderator": ({"view_channel": True}, RO)},
     "voice": {"everyone": ({"view_channel": True, "connect": True}, {})},

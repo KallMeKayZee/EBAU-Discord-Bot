@@ -93,7 +93,7 @@ def docs_messages() -> list[list[discord.Embed]]:
     mechanism.add_field(name="Glitched server", inline=False, value=(
         "Asks for your level, but **the request fails** → falls back to treating you as a brand new **level 1** "
         "player → works out XP as if you were level 1 → asks the database to add 1, which **works**. Level 1 only "
-        "needs 100 XP, so you level up almost every match. This is what the Auto Farm uses."))
+        "needs 100 XP, so you level up almost every match. This is what the Auto Farm's glitch lobbies use."))
     mechanism.add_field(name="Fake glitched server", inline=False, value=(
         "Same as glitched, but the **\"add 1\" request fails too**, so you never level up."))
 

@@ -99,7 +99,7 @@ class BugModal(discord.ui.Modal, title="Report a bug"):
         self.what_title = discord.ui.TextInput(label="Short title", max_length=90,
                                                placeholder="Auto Farm stops after a few matches")
         self.version = discord.ui.TextInput(label="EBAU version (main menu shows it)", max_length=20,
-                                            default=(version or "").lstrip("v") or None, placeholder="1.17.1")
+                                            default=(version or "").lstrip("v") or None, placeholder="1.18.5")
         self.what = discord.ui.TextInput(label="What happened? What did you expect?", style=discord.TextStyle.paragraph,
                                          max_length=1500)
         self.steps = discord.ui.TextInput(label="Steps to make it happen again", style=discord.TextStyle.paragraph,

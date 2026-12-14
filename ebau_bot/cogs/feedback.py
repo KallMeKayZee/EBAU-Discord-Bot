@@ -62,7 +62,7 @@ class Feedback(commands.Cog):
         thread = created.thread
         self.bot.db.add_report(thread.id, "bug", number, user.id, title, "New")
         await thread.send(f"Thanks {user.mention}! Please add anything that helps here: screenshots, a clip, and your "
-                          "`BepInEx/LogOutput.log` (for the Auto Farm also `Better_Data/AutoFarm/farm-log.txt`). "
+                          "`BepInEx/LogOutput.log` (the Auto Farm writes its lines there too). "
                           "The developers will mark the status above.")
         await interaction.followup.send(f"Your bug report is up: {thread.mention}", ephemeral=True)
         await self.bot.modlog(f"🐛 New bug report {thread.mention} by {user.mention}", color=0xED4245)

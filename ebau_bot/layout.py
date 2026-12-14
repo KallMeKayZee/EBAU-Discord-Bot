@@ -227,8 +227,9 @@ def welcome_embed() -> discord.Embed:
         description=(
             "**Even BETTER Among Us (EBAU)** is a customized build of "
             "[BetterAmongUs](https://github.com/D1GQ/BetterAmongUs) for Among Us on PC. It keeps everything BAU does "
-            "and adds more outfit presets, the **Auto Farm** for levelling up in private solo lobbies, a Game Summary "
-            "tab, a lobby timer, `/scan`, and **CustomRoleTimers** for exact cooldowns and crew vision.\n\n"
+            "and adds more outfit presets, the **Auto Farm** that farms XP and beans by itself in lobbies you host "
+            "alone (with routines you build from blocks), a **Spoof IP** region, a Game Summary tab, a lobby timer, "
+            "`/scan`, and **CustomRoleTimers** for exact cooldowns and crew vision.\n\n"
             "This is the official server for the mod: downloads, help, bug reports, ideas and development updates."
         ),
     )
@@ -262,7 +263,7 @@ RULES = [
     ("No selling", "No selling or trading accounts, levels, cosmetics or mod access."),
     ("No cheats or malware", "Don't share cheats, cracked software, token grabbers or suspicious downloads. "
                              "Get EBAU only from the official GitHub."),
-    ("Use EBAU at your own risk", "It's unofficial. The Auto Farm relies on a server bug and plays real games on your "
+    ("Use EBAU at your own risk", "It's unofficial. The Auto Farm relies on server bugs and plays real games on your "
                                   "account; Innersloth can act against that. Use an account you can afford to lose."),
     ("Follow Discord's rules", "[Terms of Service](https://discord.com/terms) and "
                                "[Community Guidelines](https://discord.com/guidelines) apply here."),
@@ -313,25 +314,35 @@ def install_embeds() -> list[discord.Embed]:
 
 def farm_embeds() -> list[discord.Embed]:
     a = discord.Embed(title="🌾 The Auto Farm", color=0xF1C40F, description=(
-        "Levels you up in private solo lobbies. Find it on the **Create Game** screen, just above CREATE GAME. "
-        "**Del** shows and hides its menu while it runs."))
+        "Farms XP (and beans) by itself in a lobby you host alone: it earns XP from shield cracks, drains the banked "
+        "XP between rounds, and runs whole nights through **routines**. Find it on the **Create Game** screen, just "
+        "above CREATE GAME. While the farm is on, **Delete** shows and hides its window; otherwise it stays hidden."))
     a.add_field(name="Quick start", inline=False, value=(
-        "1. **Platform** tab: turn **Spoof platform** on and pick **PlayStation** (that is what makes glitched "
-        "lobbies). Keep **New ID for every lobby** on.\n"
-        "2. **Level Farm** tab: press **START AUTO FARM**.\n"
-        "3. Leave it. Every match is saved in `Better_Data/AutoFarm/matches.csv`."))
-    a.add_field(name="How many kills", inline=False, value=(
-        "A level-up needs 100 XP, and XP stops growing at about 103. A count right at the edge gives 98-100 XP "
-        "from match to match, so the farm **raises the count after any miss** and keeps a count that works."))
+        "1. Press **Auto Farm** on the Create Game screen.\n"
+        "2. **RUN** tab: press **Run** on **Automatic Level Farm**. The window gets out of the way and it starts.\n"
+        "3. Leave it. A small farm bar in the bottom left shows its progress, with **Menu** and **Stop**."))
+    a.add_field(name="The window", inline=False, value=(
+        "**LIVE**: bars for cracks a second, turn (or drain) time, level with **+N** levels still to come, and "
+        "beans; the routine's phase in colour (🟡 Find lobby, 🔵 Test, 🔴 Farm, ⚪ Drain, 🟣 Retry) and the lobby "
+        "card (green with **GLITCHED!** when it pays).\n"
+        "**RUN**: your routines, presets and the SPOOF card. **Click a routine** to edit its steps with blocks, "
+        "Scratch style, then **Done** and **Run**.\n"
+        "**ACTION**, **KEYS** (F8 dead switch, F9 actions, F10 run / stop, F6 don't end round, F5 end round), "
+        "**SETUP** and **VISUAL** (24 colour themes)."))
+    a.add_field(name="Stop", inline=False, value=(
+        "**Stop** ends the routine and takes you back to the main menu, from a lobby or a round, and your real "
+        "level shows on the account tab right away (no restart or public lobby needed)."))
     b = discord.Embed(title="Running it overnight", color=0xF1C40F)
     b.add_field(name="Before you sleep", inline=False, value=(
         "• Plug the PC in and leave the lid **open** (closing it sleeps the PC).\n"
-        "• Keep **Keep the PC awake**, **Never stop on errors**, **Resume after a game restart** and "
-        "**Restart the game if stuck** on (Settings tab).\n"
-        "• Optional safety net: run **EBAU FARM WATCHDOG.bat** from the `EBAU Switch` folder. It restarts the game "
-        "if it closes, crashes or hangs."))
+        "• Keep **Keep the PC awake** and **Resume after a restart** on (SETUP tab). While a routine runs, the farm "
+        "restarts Among Us if it freezes, closes or loses its sign-in, and carries on.\n"
+        "• Optional safety net: **EBAU FARM WATCHDOG.bat** in the `EBAU Switch` folder."))
+    b.add_field(name="Spoof IP", inline=False, value=(
+        "Not farming? Pick **Spoof IP** in the region list, type the **IP** and **PORT**, and the lobbies you make "
+        "go to that server."))
     b.add_field(name="Be careful", inline=False, value=(
-        "The farm relies on a server bug and plays real games on your account. Innersloth can act against that. "
+        "The farm relies on server bugs and plays real games on your account. Innersloth can act against that. "
         "Use an account you can afford to lose."))
     b.add_field(name="Full guide", inline=False, value=f"[docs/AUTO-FARM.md]({REPO_URL}/blob/main/docs/AUTO-FARM.md)")
     return [a, b]
@@ -339,14 +350,14 @@ def farm_embeds() -> list[discord.Embed]:
 
 FAQ = [
     ("Is it safe? Can I get banned?", "EBAU is unofficial and used at your own risk. Most of it only changes your own "
-     "game, but the Auto Farm relies on a server bug and the platform spoof sends a platform you don't play on. "
+     "game, but the Auto Farm relies on server bugs and its PlayStation mode reports a platform you don't play on. "
      "Use an account you can afford to lose for farming."),
-    ("Where are my logs?", "In your Among Us folder: `BepInEx/LogOutput.log` (starts over every launch) and, for the "
-     "Auto Farm, `Better_Data/AutoFarm/farm-log.txt` and `matches.csv`."),
-    ("The farm only gives 97-99 XP", "Update to 1.17.0 or newer: it raises the kill count after a miss instead of "
-     "repeating a count right at the edge."),
-    ("Lobby creation is stuck on a black screen", "Turn on **New ID for every lobby** in the Auto Farm's Platform "
-     "tab (1.17.1+), or press **NEW RANDOM ID** once."),
+    ("Where are my logs?", "In your Among Us folder: `BepInEx/LogOutput.log` (starts over every launch). The Auto "
+     "Farm writes its lines there too, as `EBAU Farm`."),
+    ("The Auto Farm window is gone", "It only shows while the farm is on: press **Delete**, or **Menu** on the farm "
+     "bar. When the farm is off, open it with **Auto Farm** on the Create Game screen."),
+    ("My level looks wrong after farming", "Press **Stop** on the Auto Farm (1.18.5+): it goes back to the main "
+     "menu and shows your real level on the account tab right away."),
     ("The game stutters when I move the mouse fast", "That's a program on your PC that hooks the mouse, not EBAU. "
      "Run **MOUSE LAG TEST.bat** in the `EBAU Switch` folder, or set your mouse to 250-500 Hz."),
     ("How do I play vanilla for a bit?", "Close the game and run **EBAU OFF.bat** in the `EBAU Switch` folder; "
